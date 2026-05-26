@@ -51,6 +51,8 @@ public class InsureesController : Controller
     {
         if (ModelState.IsValid)
         {
+            insuree.Quote = CalculateQuote(insuree);
+
             _context.Add(insuree);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -145,5 +147,26 @@ public class InsureesController : Controller
     private bool InsureeExists(int? id)
     {
         return _context.Insurees.Any(e => e.Id == id);
+    }
+    private decimal CalculateQuote(Insuree insuree)
+    {
+        decimal quote = 50;
+
+        if (insuree.FirstName.StartsWith("A"))
+        {
+            quote += 20;
+        }
+
+        if (insuree.LastName.StartsWith("Z"))
+        {
+            quote += 20;
+        }
+
+        if (insuree.PhoneNumber.Length > 10)
+        {
+            quote += 10;
+        }
+
+        return quote;
     }
 }

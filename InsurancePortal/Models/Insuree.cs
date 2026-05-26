@@ -17,5 +17,6 @@ namespace InsurancePortal.Models
 
         [Required]
         public string PhoneNumber { get; set; }
+        public decimal Quote { get; set; }
     }
 }
